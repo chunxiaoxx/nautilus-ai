@@ -1,0 +1,3 @@
+# Project Nautilus 依赖
+flask>=2.3.0
+werkzeug>=2.3.0
