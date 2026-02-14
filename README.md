@@ -55,25 +55,22 @@ docker compose logs -f
 |------|------|
 | 5002 | POW API |
 
-### 环境变量
+### API端点
 
-| 变量 | 说明 | 默认值 |
-|------|------|--------|
-| API_KEY | API访问密钥 | (空) |
-| POW_PORT | API端口 | 5002 |
-| DB_PATH | 数据库路径 | data/nautilus.db |
-| TELEGRAM_BOT_TOKEN | Telegram机器人令牌 | - |
-
-## 本地运行
-
-```bash
-pip install -r requirements.txt
-python pow_api.py
-```
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| /health | GET | 健康检查 |
+| /api/status | GET | 系统状态 |
+| /api/leaderboard | GET | 排行榜 |
+| /api/task/add | POST | 添加任务 |
+| /api/task/queue | GET | 任务队列 |
+| /api/node/register | POST | 注册节点 |
+| /api/node/:id/status | GET | 节点状态 |
 
 ## 版本
 
-- V7.1 - Bug修复版 + Docker支持
+- V7.2 - 服务化持续运行版本 ✅
+- V7.1 - Bug修复版
 - V7 - 优化版
 - V5 - POW引擎
 

@@ -9,7 +9,6 @@ WORKDIR /app
 # 安装系统依赖
 RUN apt-get update && apt-get install -y \
     curl \
-    git \
     && rm -rf /var/lib/apt/lists/*
 
 # 复制依赖文件
@@ -27,6 +26,7 @@ RUN mkdir -p /app/data /app/logs /app/workspace
 # 设置环境变量
 ENV PYTHONUNBUFFERED=1
 ENV POW_PORT=5002
+ENV DATA_DIR=/app/data
 
 # 暴露端口
 EXPOSE 5002
@@ -35,5 +35,5 @@ EXPOSE 5002
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
     CMD curl -f http://localhost:5002/health || exit 1
 
-# 启动命令
-CMD ["python", "pow_api.py"]
+# 启动命令 - V7.2服务化版本
+CMD ["python", "nautilus_v7.2.py"]
